@@ -2,7 +2,8 @@
 
 VS Code extension that runs PlantUML server in the background.
 
-After installing, download your [PlantUML Jar file](https://plantuml.com/download) and configure it's location `plantumlServer.jarPath`. You can might also want to change port number (defaults to 8080).
+After installing, download your [PlantUML Jar file](https://plantuml.com/download) and configure it's location `plantumlServer.jarPath` in your user settings.
+You can might also want to change port number as it defaults to `8080` which might conflict with your projects.
 
 ## Build the VSIX (vsce generates manifests for you)
 ```bash
