@@ -1,6 +1,6 @@
-# PlantUML Local Server (JS)
+# PlantUML Local Server extension for Visual Studio Code
 
-VS Code extension that runs PlantUML server in the background.
+VS Code extension that runs PlantUML server in the background _only when VS Code is running_.
 
 After installing, download your [PlantUML Jar file](https://plantuml.com/download) and configure it's location `plantumlServer.jarPath` in your user settings.
 You can might also want to change port number as it defaults to `8080` which might conflict with your projects.
