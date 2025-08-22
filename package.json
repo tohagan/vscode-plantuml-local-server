@@ -1,0 +1,112 @@
+{
+  "name": "vscode-plantuml-local-server",
+  "displayName": "PlantUML Local Server",
+  "description": "Runs PlantUML as a background server with Start/Stop/Restart and status bar.",
+  "version": "0.1.2",
+  "publisher": "tohagan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tohagan/vscode-plantuml-local-server"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:plantumlServer.start",
+    "onCommand:plantumlServer.stop",
+    "onCommand:plantumlServer.restart",
+    "onCommand:plantumlServer.openHealth"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "plantumlServer.start",
+        "title": "PlantUML Server: Start"
+      },
+      {
+        "command": "plantumlServer.stop",
+        "title": "PlantUML Server: Stop"
+      },
+      {
+        "command": "plantumlServer.restart",
+        "title": "PlantUML Server: Restart"
+      },
+      {
+        "command": "plantumlServer.openHealth",
+        "title": "PlantUML Server: Open Healthcheck"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "PlantUML Local Server (JS)",
+      "properties": {
+        "plantumlServer.autostart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Start the server when VS Code starts."
+        },
+        "plantumlServer.javaPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Java executable. Leave empty to use PATH."
+        },
+        "plantumlServer.jarPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to plantuml.jar (required)."
+        },
+        "plantumlServer.port": {
+          "type": "number",
+          "default": 8080,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "HTTP port for -picoweb."
+        },
+        "plantumlServer.extraArgs": {
+          "type": "array",
+          "default": [
+            "-Djava.awt.headless=true"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Extra args to pass to Java (after -jar)."
+        },
+        "plantumlServer.jvmArgs": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "JVM arguments before -jar (e.g., -Xms128m)."
+        },
+        "plantumlServer.healthPath": {
+          "type": "string",
+          "default": "/",
+          "description": "Healthcheck path (GET)."
+        },
+        "plantumlServer.env": {
+          "type": "object",
+          "default": {},
+          "description": "Extra environment variables for the process."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "tree-kill": "^1.2.2"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}
